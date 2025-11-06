@@ -1,2 +1,3 @@
-# calculator
-A simple calculator in React
+# Calculator
+
+A simple calculator created using React.
