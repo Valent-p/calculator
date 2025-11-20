@@ -1,2 +1,76 @@
 @import "tailwindcss";
 
+/* 1. Define Semantic Variables (The Logic) */
+:root {
+    /* --- BRAND (Sky Blue) --- */
+    --color-primary: #00aaff;
+    --color-primary-hover: #0099e6;
+    --color-primary-text: #ffffff;
+
+    /* --- LIGHT MODE DEFAULTS --- */
+    /* The outer background behind the calculator */
+    --color-bg-app: #f0f9ff; 
+    /* The calculator body itself */
+    --color-bg-surface: #ffffff;
+    
+    /* The Calculator Display/Screen */
+    --color-bg-screen: #e0f2fe;
+    --color-text-screen: #0c4a6e;
+
+    /* Standard Number Keys (0-9) */
+    --color-bg-key: #f1f5f9;
+    --color-bg-key-active: #e2e8f0;
+    --color-text-key: #334155;
+
+    /* Secondary Keys (AC, +/-) */
+    --color-bg-sec: #cbd5e1;
+    --color-text-sec: #1e293b;
+}
+
+/* 2. Dark Mode Overrides */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Slightly lighter skyblue for dark mode contrast */
+        --color-primary: #38bdf8; 
+        --color-primary-hover: #7dd3fc;
+        --color-primary-text: #0f172a;
+
+        /* --- DARK MODE VALUES --- */
+        --color-bg-app: #0f172a; /* Deep Slate */
+        --color-bg-surface: #1e293b; /* Slate 800 */
+        
+        --color-bg-screen: #020617; /* Almost Black */
+        --color-text-screen: #e0f2fe; /* Pale Sky Blue */
+
+        --color-bg-key: #334155; /* Slate 700 */
+        --color-bg-key-active: #475569;
+        --color-text-key: #f8fafc;
+
+        --color-bg-sec: #475569;
+        --color-text-sec: #f1f5f9;
+    }
+}
+
+/* 3. Map Variables to Tailwind Theme */
+@theme {
+    /* Brand Colors */
+    --color-primary: var(--color-primary);
+    --color-primary-hover: var(--color-primary-hover);
+    --color-primary-fg: var(--color-primary-text);
+
+    /* Layout Colors */
+    --color-app: var(--color-bg-app);
+    --color-surface: var(--color-bg-surface);
+    
+    /* Screen Colors */
+    --color-screen: var(--color-bg-screen);
+    --color-screen-fg: var(--color-text-screen);
+
+    /* Keypad Colors */
+    --color-key: var(--color-bg-key);
+    --color-key-hover: var(--color-bg-key-active);
+    --color-key-fg: var(--color-text-key);
+    
+    --color-secondary: var(--color-bg-sec);
+    --color-secondary-fg: var(--color-text-sec);
+}
